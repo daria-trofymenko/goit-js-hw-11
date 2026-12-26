@@ -6,6 +6,7 @@ const loaderWrapEl = document.querySelector('.loader-wrap');
 
 const lightbox = new GLightbox({
   selector: '.gallery a',
+  descriptionAttribute: 'data-description',
 });
 
 export function createGallery(images) {
@@ -21,7 +22,11 @@ export function createGallery(images) {
         downloads,
       }) => `
       <li class="gallery-item">
-        <a class="gallery-link" href="${largeImageURL}">
+        <a
+          class="gallery-link"
+          href="${largeImageURL}"
+          data-description="${tags}"
+        >
           <img
             class="gallery-image"
             src="${webformatURL}"
